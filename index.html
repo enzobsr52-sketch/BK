@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Burger King Experience</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5ebdc;
+overflow-x:hidden;
+color:#2b160b;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 7%;
+background:rgba(43,22,11,0.92);
+backdrop-filter:blur(12px);
+box-shadow:0 0 25px rgba(0,0,0,.2);
+}
+
+.logo{
+font-size:2rem;
+font-weight:800;
+color:#ff8732;
+letter-spacing:1px;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#fff;
+font-weight:500;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#ff8732;
+}
+
+.btn-nav{
+padding:12px 22px;
+border-radius:999px;
+background:#ff8732;
+color:#fff;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-nav:hover{
+transform:translateY(-3px);
+background:#ff5f1f;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:120px 7% 80px;
+gap:60px;
+flex-wrap:wrap;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:700px;
+height:700px;
+background:#ff8732;
+border-radius:50%;
+top:-300px;
+right:-250px;
+opacity:.15;
+filter:blur(40px);
+}
+
+.hero-text{
+flex:1;
+min-width:320px;
+z-index:2;
+}
+
+.hero-text h1{
+font-size:5rem;
+line-height:1;
+margin-bottom:25px;
+font-weight:800;
+}
+
+.hero-text h1 span{
+color:#ff6a00;
+}
+
+.hero-text p{
+font-size:1.15rem;
+line-height:1.8;
+max-width:650px;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn-primary{
+padding:16px 34px;
+border-radius:999px;
+background:#ff6a00;
+color:white;
+text-decoration:none;
+font-weight:700;
+transition:.4s;
+box-shadow:0 10px 25px rgba(255,106,0,.3);
+}
+
+.btn-primary:hover{
+transform:translateY(-5px) scale(1.03);
+}
+
+.btn-secondary{
+padding:16px 34px;
+border-radius:999px;
+border:2px solid #ff6a00;
+text-decoration:none;
+font-weight:700;
+color:#ff6a00;
+transition:.4s;
+}
+
+.btn-secondary:hover{
+background:#ff6a00;
+color:#fff;
+}
+
+.hero-image{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+min-width:320px;
+z-index:2;
+}
+
+.hero-image img{
+width:100%;
+max-width:650px;
+animation:float 4s ease-in-out infinite;
+filter:drop-shadow(0 30px 40px rgba(0,0,0,.25));
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0px);}
+}
+
+/* FEATURES */
+
+.features{
+padding:100px 7%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.feature-card{
+background:#fff;
+padding:35px;
+border-radius:30px;
+transition:.4s;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+position:relative;
+overflow:hidden;
+}
+
+.feature-card::before{
+content:'';
+position:absolute;
+width:150px;
+height:150px;
+background:#ff8732;
+border-radius:50%;
+top:-60px;
+right:-60px;
+opacity:.12;
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+}
+
+.feature-card h3{
+margin:20px 0;
+font-size:1.4rem;
+}
+
+.feature-card p{
+line-height:1.7;
+}
+
+/* MENU */
+
+.menu{
+padding:120px 7%;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:60px;
+font-weight:800;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:35px;
+}
+
+.menu-card{
+background:#fff;
+border-radius:35px;
+padding:25px;
+overflow:hidden;
+transition:.4s;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.menu-card:hover{
+transform:translateY(-10px) scale(1.02);
+}
+
+.menu-card img{
+width:100%;
+border-radius:25px;
+margin-bottom:20px;
+}
+
+.menu-card h4{
+font-size:1.5rem;
+margin-bottom:10px;
+}
+
+.menu-card p{
+line-height:1.7;
+margin-bottom:18px;
+}
+
+.price{
+font-size:1.6rem;
+font-weight:800;
+color:#ff6a00;
+}
+
+/* APP */
+
+.app{
+padding:120px 7%;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:70px;
+flex-wrap:wrap;
+background:#2b160b;
+color:white;
+}
+
+.app img{
+width:100%;
+max-width:420px;
+}
+
+.app-content{
+max-width:600px;
+}
+
+.app-content h2{
+font-size:3.5rem;
+margin-bottom:25px;
+}
+
+.app-content p{
+line-height:1.9;
+margin-bottom:30px;
+}
+
+.store-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.store-buttons a{
+padding:16px 28px;
+background:#ff8732;
+border-radius:18px;
+color:white;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+
+.store-buttons a:hover{
+transform:translateY(-4px);
+}
+
+/* REWARDS */
+
+.rewards{
+padding:120px 7%;
+text-align:center;
+}
+
+.reward-box{
+background:linear-gradient(135deg,#ff6a00,#ff8732);
+padding:70px;
+border-radius:40px;
+color:white;
+box-shadow:0 20px 50px rgba(255,106,0,.35);
+}
+
+.reward-box h2{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.reward-box p{
+font-size:1.1rem;
+max-width:850px;
+margin:auto;
+line-height:1.9;
+margin-bottom:35px;
+}
+
+/* FOOTER */
+
+footer{
+background:#2b160b;
+padding:70px 7%;
+color:white;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+footer h3{
+margin-bottom:20px;
+color:#ff8732;
+}
+
+footer p,
+footer li{
+line-height:2;
+list-style:none;
+}
+
+footer a{
+color:#fff;
+text-decoration:none;
+transition:.3s;
+}
+
+footer a:hover{
+color:#ff8732;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero-text h1{
+font-size:3.5rem;
+}
+
+.section-title{
+font-size:2.3rem;
+}
+
+.app-content h2{
+font-size:2.5rem;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">BURGER KING</div>
+
+<ul>
+<li><a href="#">Início</a></li>
+<li><a href="#">Menu</a></li>
+<li><a href="#">Promoções</a></li>
+<li><a href="#">App</a></li>
+<li><a href="#">Delivery</a></li>
+</ul>
+
+<a href="#" class="btn-nav">Peça Agora</a>
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+O sabor que domina o <span>game.</span>
+</h1>
+
+<p>
+Experimente uma nova geração de fast-food com uma experiência premium, visual moderna, pedidos rápidos e hambúrgueres absurdamente irresistíveis.
+</p>
+
+<div class="hero-buttons">
+<a href="#" class="btn-primary">Pedir Delivery</a>
+<a href="#" class="btn-secondary">Ver Cardápio</a>
+</div>
+
+</div>
+
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1400&auto=format&fit=crop" alt="">
+</div>
+
+</section>
+
+<section class="features">
+
+<div class="feature-card">
+<h3>🔥 Flame Grilled</h3>
+<p>
+Hambúrgueres preparados no fogo real para entregar sabor intenso, textura perfeita e experiência premium.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>⚡ Delivery Rápido</h3>
+<p>
+Pedidos inteligentes com carregamento ultrarrápido e experiência mobile extremamente fluida.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>🎁 BK Rewards</h3>
+<p>
+Ganhe pontos, desbloqueie recompensas e aproveite promoções exclusivas todos os dias.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>📱 App Premium</h3>
+<p>
+Interface intuitiva, moderna e otimizada para aumentar conversão e retenção de clientes.
+</p>
+</div>
+
+</section>
+
+<section class="menu">
+
+<h2 class="section-title">
+Combos Mais Pedidos
+</h2>
+
+<div class="menu-grid">
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop">
+<h4>Whopper Supreme</h4>
+<p>
+Hambúrguer artesanal com carne grelhada no fogo, cheddar cremoso e molho especial premium.
+</p>
+<div class="price">R$ 39,90</div>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=1200&auto=format&fit=crop">
+<h4>Double Bacon King</h4>
+<p>
+Duas carnes gigantes, bacon crocante, cheddar derretido e pão brioche amanteigado.
+</p>
+<div class="price">R$ 44,90</div>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1586816001966-79b736744398?q=80&w=1200&auto=format&fit=crop">
+<h4>Chicken Crispy</h4>
+<p>
+Frango extremamente crocante com molho barbecue especial e salada fresca.
+</p>
+<div class="price">R$ 34,90</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="app">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop">
+
+<div class="app-content">
+
+<h2>
+O App Mais Viciante do Fast Food
+</h2>
+
+<p>
+Peça em segundos, acumule pontos, desbloqueie cupons exclusivos, acompanhe pedidos em tempo real e receba promoções inteligentes personalizadas.
+</p>
+
+<div class="store-buttons">
+<a href="#">App Store</a>
+<a href="#">Google Play</a>
+</div>
+
+</div>
+
+</section>
+
+<section class="rewards">
+
+<div class="reward-box">
+
+<h2>
+Ganhe recompensas em cada pedido 🍔
+</h2>
+
+<p>
+A cada compra você acumula pontos e desbloqueia hambúrgueres, combos, sobremesas e promoções especiais exclusivas para membros.
+</p>
+
+<a href="#" class="btn-primary">
+Criar Conta
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+<h3>BURGER KING</h3>
+<p>
+Experiência premium em fast-food com tecnologia, velocidade e sabor absurdo.
+</p>
+</div>
+
+<div>
+<h3>Links</h3>
+<ul>
+<li><a href="#">Menu</a></li>
+<li><a href="#">Delivery</a></li>
+<li><a href="#">Cupons</a></li>
+<li><a href="#">App</a></li>
+</ul>
+</div>
+
+<div>
+<h3>Contato</h3>
+<p>suporte@burgerking.com</p>
+<p>(11) 4002-8922</p>
+<p>São Paulo - Brasil</p>
+</div>
+
+</div>
+
+</footer>
+
+</body>
+</html>
